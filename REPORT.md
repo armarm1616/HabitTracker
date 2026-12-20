@@ -371,7 +371,9 @@ python main.py -i data/habits.json -o data/output.json -m process --min-frequenc
 ## Приложение В. История коммитов
 
 ```text
-* 2720cad (HEAD -> main, origin/main) perf: add profiling script and remove slow cache from parse_date
+* 8878d56 (HEAD -> main, origin/main) style: add docstrings, fix PEP8 and update demo data
+* e29be11 docs: rewrite README and REPORT
+* 2720cad perf: add profiling script and remove slow cache from parse_date
 * bc6a268 test: add edge cases, CLI modes and exit code tests
 * ec5cbab feat: add logging levels and decorators count_calls, cache_result
 * f652453 feat: add process/analyze/stats modes, filters args and exit codes
