@@ -5,6 +5,7 @@ from pathlib import Path
 
 from habit_tracker.decorators.decorators import count_calls
 
+
 def parse_date(text):
     """Преобразует строку YYYY-MM-DD в дату."""
     return date.fromisoformat(text)

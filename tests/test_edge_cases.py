@@ -165,7 +165,8 @@ def test_cli_stats_mode_min_streak(tmp_path):
 
 def test_cli_missing_file_exit_code(tmp_path):
     code = cli.main(
-        ["-i", str(tmp_path / "nope.json"),"-o", str(tmp_path / "out.json"), "-m", "process"]
+        ["-i", str(tmp_path / "nope.json"), "-o",
+         str(tmp_path / "out.json"), "-m", "process"]
     )
 
     assert code == 1

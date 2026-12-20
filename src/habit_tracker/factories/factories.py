@@ -1,8 +1,11 @@
+"""Фабрики-замыкания для фильтрации привычек."""
 from datetime import date, timedelta
 
 
 def create_streak_filter(min_streak):
+    """Возвращает фильтр по минимальной длине серии выполнений подряд."""
     def streak_filter(habit):
+        """Проверяет, что серия привычки не короче min_streak."""
         dates = sorted(set(date.fromisoformat(d) for d in habit["dates"]))
 
         if not dates:
@@ -25,7 +28,9 @@ def create_streak_filter(min_streak):
 
 
 def create_frequency_filter(min_per_week):
+    """Возвращает фильтр по числу выполнений за последние 7 дней."""
     def frequency_filter(habit):
+        """Проверяет, что за неделю выполнений не меньше min_per_week."""
         dates = sorted(set(date.fromisoformat(d) for d in habit["dates"]))
 
         if not dates:
@@ -42,14 +47,18 @@ def create_frequency_filter(min_per_week):
 
 
 def create_category_filter(category):
+    """Возвращает фильтр по категории привычки."""
     def category_filter(habit):
+        """Проверяет, что привычка относится к нужной категории."""
         return habit.get("category") == category
 
     return category_filter
 
 
 def create_pipeline(filters):
+    """Возвращает конвейер, который последовательно применяет фильтры."""
     def pipeline(habits):
+        """Оставляет только привычки, прошедшие все фильтры."""
         result = habits
 
         for filter_func in filters:

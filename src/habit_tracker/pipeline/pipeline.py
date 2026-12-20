@@ -36,9 +36,9 @@ def save_habits(habits, output_path):
         json.dump(habits, file, ensure_ascii=False, indent=4)
     logger.debug("Файл записан: %s", path)
 
+
 @log_calls
 @measure_time
-
 def process_habits(input_path, output_path, filters=None):
     """Загружает привычки, фильтрует, считает серии и сохраняет."""
     habits = load_habits(input_path)
@@ -56,6 +56,7 @@ def process_habits(input_path, output_path, filters=None):
 
     save_habits(habits, output_path)
     return habits
+
 
 def build_filters(category=None, min_streak=None, min_frequency=None):
     """Собирает список фильтров по заданным параметрам."""

@@ -46,7 +46,7 @@ HabitTracker — консольное приложение для отслежи
     "name": "Чтение",
     "category": "учёба",
     "goal_per_week": 7,
-    "dates": ["2026-12-01", "2026-12-02", "2026-12-04"]
+    "dates": ["2026-12-15", "2026-12-16", "2026-12-18", "2026-12-20", "2026-12-21"]
   }
 ]
 ```
@@ -165,7 +165,64 @@ HabitTracker/
 ### 4.2. Вывод запуска тестов
 
 ```text
-47 passed in 0.48s
+=============================================================================== test session starts ===============================================================================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\arman\OneDrive\Документы\HabitTracker\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\arman\OneDrive\Документы\HabitTracker
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collected 47 items                                                                                                                                                                 
+
+tests/test_analyzers.py::test_tracker_length PASSED                                                                                                                          [  2%]
+tests/test_analyzers.py::test_tracker_string PASSED                                                                                                                          [  4%]
+tests/test_analyzers.py::test_tracker_call PASSED                                                                                                                            [  6%]
+tests/test_analyzers.py::test_tracker_iteration PASSED                                                                                                                       [  8%]
+tests/test_analyzers.py::test_longest_streak PASSED                                                                                                                          [ 10%]
+tests/test_analyzers.py::test_empty_streak PASSED                                                                                                                            [ 12%]
+tests/test_analyzers.py::test_completion_percentage PASSED                                                                                                                   [ 14%]
+tests/test_analyzers.py::test_habits_by_category PASSED                                                                                                                      [ 17%]
+tests/test_decorators.py::test_measure_time_returns_result PASSED                                                                                                            [ 19%]
+tests/test_decorators.py::test_measure_time_logs_time PASSED                                                                                                                 [ 21%]
+tests/test_decorators.py::test_measure_time_preserves_name PASSED                                                                                                            [ 23%]
+tests/test_decorators.py::test_log_calls_returns_result PASSED                                                                                                               [ 25%]
+tests/test_decorators.py::test_log_calls_logs_function_name PASSED                                                                                                           [ 27%]
+tests/test_decorators.py::test_log_calls_preserves_name PASSED                                                                                                               [ 29%]
+tests/test_decorators.py::test_count_calls_counts PASSED                                                                                                                     [ 31%]
+tests/test_decorators.py::test_count_calls_preserves_name PASSED                                                                                                             [ 34%]
+tests/test_decorators.py::test_cache_result_caches PASSED                                                                                                                    [ 36%]
+tests/test_decorators.py::test_cache_result_unhashable_args PASSED                                                                                                           [ 38%]
+tests/test_decorators.py::test_cache_clear PASSED                                                                                                                            [ 40%]
+tests/test_edge_cases.py::test_completion_zero_goal PASSED                                                                                                                   [ 42%]
+tests/test_edge_cases.py::test_completion_capped_at_100 PASSED                                                                                                               [ 44%]
+tests/test_edge_cases.py::test_from_json_loads_file PASSED                                                                                                                   [ 46%]
+tests/test_edge_cases.py::test_from_json_missing_file PASSED                                                                                                                 [ 48%]
+tests/test_edge_cases.py::test_process_invalid_json PASSED                                                                                                                   [ 51%]
+tests/test_edge_cases.py::test_process_empty_list PASSED                                                                                                                     [ 53%]
+tests/test_edge_cases.py::test_build_filters_empty PASSED                                                                                                                    [ 55%]
+tests/test_edge_cases.py::test_build_filters_all_options PASSED                                                                                                              [ 57%]
+tests/test_edge_cases.py::test_calculate_stats_empty PASSED                                                                                                                  [ 59%]
+tests/test_edge_cases.py::test_calculate_stats_values PASSED                                                                                                                 [ 61%]
+tests/test_edge_cases.py::test_analyze_habits_fields PASSED                                                                                                                  [ 63%]
+tests/test_edge_cases.py::test_cli_process_mode PASSED                                                                                                                       [ 65%]
+tests/test_edge_cases.py::test_cli_analyze_mode_verbose PASSED                                                                                                               [ 68%]
+tests/test_edge_cases.py::test_cli_stats_mode_min_streak PASSED                                                                                                              [ 70%]
+tests/test_edge_cases.py::test_cli_missing_file_exit_code PASSED                                                                                                             [ 72%]
+tests/test_edge_cases.py::test_cli_bad_data_exit_code PASSED                                                                                                                 [ 74%]
+tests/test_edge_cases.py::test_cli_invalid_mode_exit_code PASSED                                                                                                             [ 76%]
+tests/test_factories.py::test_streak_filter_passes PASSED                                                                                                                    [ 78%]
+tests/test_factories.py::test_streak_filter_fails PASSED                                                                                                                     [ 80%]
+tests/test_factories.py::test_frequency_filter_passes PASSED                                                                                                                 [ 82%]
+tests/test_factories.py::test_frequency_filter_fails PASSED                                                                                                                  [ 85%]
+tests/test_factories.py::test_category_filter PASSED                                                                                                                         [ 87%]
+tests/test_factories.py::test_pipeline PASSED                                                                                                                                [ 89%]
+tests/test_pipeline.py::test_process_habits_loads_data PASSED                                                                                                                [ 91%]
+tests/test_pipeline.py::test_process_habits_saves_output PASSED                                                                                                              [ 93%]
+tests/test_pipeline.py::test_process_habits_filters_data PASSED                                                                                                              [ 95%]
+tests/test_pipeline.py::test_process_habits_calculates_streak PASSED                                                                                                         [ 97%]
+tests/test_pipeline.py::test_process_habits_missing_file PASSED                                                                                                              [100%]
+
+=============================================================================== 47 passed in 0.43s ================================================================================
 ```
 
 ### 4.3. Отчёт о покрытии кода
@@ -179,7 +236,7 @@ src\habit_tracker\analyzers\analyzers.py        48      0   100%
 src\habit_tracker\decorators\__init__.py         2      0   100%
 src\habit_tracker\decorators\decorators.py      49      0   100%
 src\habit_tracker\factories\__init__.py          2      0   100%
-src\habit_tracker\factories\factories.py        36      2    94%   9, 32
+src\habit_tracker\factories\factories.py        36      2    94%   12, 37
 src\habit_tracker\logger.py                     17      0   100%
 src\habit_tracker\pipeline\__init__.py           2      0   100%
 src\habit_tracker\pipeline\pipeline.py          49      0   100%
@@ -291,12 +348,24 @@ python main.py -i data/habits.json -o data/output.json -m process --min-frequenc
 ## Приложение Б. Пример содержимого `data/app.log`
 
 ```text
-2026-12-21 02:08:04,208 - DEBUG - Файл записан: C:\Users\arman\AppData\Local\Temp\pytest-of-arman\pytest-16\test_cli_analyze_mode_verbose0\out.json
-2026-12-21 02:08:04,209 - INFO - Результат сохранён: C:\Users\arman\AppData\Local\Temp\pytest-of-arman\pytest-16\test_cli_analyze_mode_verbose0\out.json
-2026-12-21 02:08:04,231 - INFO - Статистика: {'total': 1, 'average_streak': 3.0, 'average_completion': 0.0, 'best_habit': 'A'}
-2026-12-21 02:08:04,235 - INFO - Результат сохранён: C:\Users\arman\AppData\Local\Temp\pytest-of-arman\pytest-16\test_cli_stats_mode_min_streak0\out.json
-2026-12-21 02:08:04,253 - ERROR - Файл не найден: [Errno 2] No such file or directory: 'C:\\Users\\arman\\AppData\\Local\\Temp\\pytest-of-arman\\pytest-16\\test_cli_missing_file_exit_cod0\\nope.json'
-2026-12-21 02:08:04,277 - ERROR - Некорректные данные: KeyError('dates')
+2026-12-21 02:45:59,420 - INFO - Обработано привычек: 2
+2026-12-21 02:45:59,420 - INFO - Результат сохранён: data/output.json
+2026-12-21 02:46:28,763 - INFO - Зарядка: серия 3, выполнение 100.0%
+2026-12-21 02:46:28,764 - INFO - Чтение: серия 2, выполнение 71.4%
+2026-12-21 02:46:28,764 - INFO - Медитация: серия 1, выполнение 66.7%
+2026-12-21 02:46:28,766 - INFO - Результат сохранён: data/output.json
+2026-12-21 02:46:54,630 - INFO - Статистика: {'total': 2, 'average_streak': 2.5, 'average_completion': 85.7, 'best_habit': 'Зарядка'}
+2026-12-21 02:46:54,633 - INFO - Результат сохранён: data/output.json
+2026-12-21 02:47:18,346 - DEBUG - Аргументы: {'input': 'data/habits.json', 'output': 'data/output.json', 'mode': 'process', 'verbose': True, 'category': None, 'min_streak': None, 'min_frequency': 3}
+2026-12-21 02:47:18,347 - DEBUG - Вызвана функция: process_habits
+2026-12-21 02:47:18,347 - DEBUG - Чтение файла: data\habits.json
+2026-12-21 02:47:18,348 - DEBUG - Загружено привычек: 3
+2026-12-21 02:47:18,348 - DEBUG - После фильтров осталось: 2
+2026-12-21 02:47:18,350 - DEBUG - Файл записан: data\output.json
+2026-12-21 02:47:18,351 - DEBUG - Время выполнения process_habits: 0.003272 сек.
+2026-12-21 02:47:18,351 - INFO - Обработано привычек: 2
+2026-12-21 02:47:18,351 - INFO - Результат сохранён: data/output.json
+2026-12-21 02:47:32,258 - ERROR - Файл не найден: [Errno 2] No such file or directory: 'data\\net.json'
 ```
 
 ## Приложение В. История коммитов

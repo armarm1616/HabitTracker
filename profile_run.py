@@ -126,7 +126,9 @@ def compare_optimization(habits):
     out()
     out("=== 4. Оптимизация: parse через @cache_result и напрямую "
         "(50 прогонов) ===")
-    cached = timeit.timeit(lambda: [streak_variant(h, parse_cached) for h in habits], number=50
+    cached = timeit.timeit(
+        lambda: [streak_variant(h, parse_cached) for h in habits],
+        number=50,
     )
     direct = timeit.timeit(
         lambda: [streak_variant(h, date.fromisoformat) for h in habits],

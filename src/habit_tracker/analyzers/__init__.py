@@ -1,3 +1,4 @@
+"""Пакет анализа привычек."""
 from .analyzers import (
     HabitTracker,
     calculate_longest_streak,

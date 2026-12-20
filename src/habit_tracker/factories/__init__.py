@@ -1,3 +1,4 @@
+"""Пакет фабрик-фильтров."""
 from .factories import (
     create_streak_filter,
     create_frequency_filter,
