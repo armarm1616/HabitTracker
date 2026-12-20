@@ -3,12 +3,10 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-from habit_tracker.decorators.decorators import cache_result, count_calls
+from habit_tracker.decorators.decorators import count_calls
 
-
-@cache_result
 def parse_date(text):
-    """Преобразует строку YYYY-MM-DD в дату (результат кэшируется)."""
+    """Преобразует строку YYYY-MM-DD в дату."""
     return date.fromisoformat(text)
 
 

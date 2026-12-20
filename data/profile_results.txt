@@ -1,0 +1,29 @@
+Данные: 300 привычек, по 200 дат в каждой
+
+=== 1. cProfile (режим process, топ-5 по общему времени) ===
+643317 function calls (582393 primitive calls) in 0.427 seconds
+
+   Ordered by: internal time
+   List reduced from 338 to 5 due to restriction <5>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      300    0.102    0.000    0.159    0.001 C:\Users\arman\OneDrive\Документы\HabitTracker\src\habit_tracker\analyzers\analyzers.py:49(calculate_longest_streak)
+128403/67503    0.077    0.000    0.134    0.000 C:\Users\arman\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py:280(_iterencode_list)
+    67502    0.043    0.000    0.043    0.000 {method 'write' of '_io.TextIOWrapper' objects}
+        1    0.040    0.040    0.241    0.241 C:\Users\arman\AppData\Local\Programs\Python\Python314\Lib\json\__init__.py:120(dump)
+    67500    0.027    0.000    0.108    0.000 C:\Users\arman\AppData\Local\Programs\Python\Python314\Lib\json\encoder.py:339(_iterencode_dict)
+
+=== 2. timeit (1000 вызовов) ===
+calculate_longest_streak     1000 вызовов: 0.3630 с, один вызов: 0.362963 мс
+create_streak_filter         1000 вызовов: 0.4151 с, один вызов: 0.415067 мс
+create_category_filter       1000 вызовов: 0.0001 с, один вызов: 0.000148 мс
+
+=== 3. Сравнение режимов (среднее из 5 запусков) ===
+process  0.1484 с
+analyze  0.1596 с
+stats    0.1474 с
+
+=== 4. Оптимизация: parse через @cache_result и напрямую (50 прогонов) ===
+через @cache_result:        12.6953 с
+напрямую date.fromisoformat: 4.1177 с
+прямой вызов быстрее в 3.1 раза
