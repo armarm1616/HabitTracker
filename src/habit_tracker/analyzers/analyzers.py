@@ -1,35 +1,57 @@
+"""Класс HabitTracker и функции анализа привычек."""
 import json
 from datetime import date, timedelta
+from pathlib import Path
+
+from habit_tracker.decorators.decorators import cache_result, count_calls
+
+
+@cache_result
+def parse_date(text):
+    """Преобразует строку YYYY-MM-DD в дату (результат кэшируется)."""
+    return date.fromisoformat(text)
+
 
 class HabitTracker:
+    """Коллекция привычек с магическими методами."""
+
     def __init__(self, habits):
+        """Сохраняет список привычек."""
         self.habits = habits
 
     @classmethod
     def from_json(cls, path):
-        with open(path, "r", encoding="utf-8") as file:
+        """Создаёт объект из JSON-файла."""
+        with Path(path).open("r", encoding="utf-8") as file:
             habits = json.load(file)
         return cls(habits)
 
     @classmethod
     def from_habits_list(cls, habits):
+        """Создаёт объект из списка привычек."""
         return cls(habits)
 
     def __len__(self):
+        """Возвращает количество привычек."""
         return len(self.habits)
 
     def __str__(self):
+        """Возвращает текстовое представление."""
         return f"HabitTracker: {len(self.habits)} привычек"
 
     def __call__(self):
+        """Возвращает список привычек."""
         return self.habits
 
     def __iter__(self):
+        """Позволяет перебирать привычки."""
         return iter(self.habits)
 
 
+@count_calls
 def calculate_longest_streak(habit):
-    dates = sorted(set(date.fromisoformat(d) for d in habit["dates"]))
+    """Возвращает самую длинную серию выполнений подряд."""
+    dates = sorted({parse_date(d) for d in habit["dates"]})
 
     if not dates:
         return 0
@@ -49,12 +71,13 @@ def calculate_longest_streak(habit):
 
 
 def calculate_completion_percentage(habit):
+    """Возвращает процент выполнения недельной цели (0-100)."""
     today = date.today()
     week_ago = today - timedelta(days=6)
 
     completed = sum(
         1 for d in habit["dates"]
-        if week_ago <= date.fromisoformat(d) <= today
+        if week_ago <= parse_date(d) <= today
     )
 
     goal = habit["goal_per_week"]
@@ -66,6 +89,7 @@ def calculate_completion_percentage(habit):
 
 
 def get_habits_by_category(habits, category):
+    """Возвращает привычки указанной категории."""
     return [
         habit for habit in habits
         if habit.get("category") == category

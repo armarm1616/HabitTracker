@@ -7,6 +7,9 @@ from habit_tracker.analyzers.analyzers import (
     calculate_completion_percentage,
     calculate_longest_streak,
 )
+
+from habit_tracker.decorators.decorators import log_calls, measure_time
+
 from habit_tracker.factories.factories import (
     create_category_filter,
     create_frequency_filter,
@@ -33,6 +36,8 @@ def save_habits(habits, output_path):
         json.dump(habits, file, ensure_ascii=False, indent=4)
     logger.debug("Файл записан: %s", path)
 
+@log_calls
+@measure_time
 
 def process_habits(input_path, output_path, filters=None):
     """Загружает привычки, фильтрует, считает серии и сохраняет."""
@@ -42,6 +47,9 @@ def process_habits(input_path, output_path, filters=None):
     if filters:
         habits = create_pipeline(filters)(habits)
         logger.debug("После фильтров осталось: %d", len(habits))
+
+    if not habits:
+        logger.warning("После фильтрации не осталось привычек")
 
     for habit in habits:
         habit["current_streak"] = calculate_longest_streak(habit)
