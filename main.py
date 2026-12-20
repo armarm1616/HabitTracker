@@ -1,11 +1,15 @@
+"""Точка входа CLI для HabitTracker."""
 import argparse
+import sys
+from pathlib import Path
 
-from habit_tracker import (
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from habit_tracker import (  # noqa: E402
     create_category_filter,
     process_habits,
 )
-from habit_tracker.logger import setup_logger
-
+from habit_tracker.logger import setup_logger  # noqa: E402
 
 def main():
     parser = argparse.ArgumentParser(

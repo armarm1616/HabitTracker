@@ -1,8 +1,12 @@
+"""Настройка логирования приложения."""
 import logging
 from pathlib import Path
 
+LOG_PATH = Path(__file__).resolve().parents[2] / "data" / "app.log"
+
 
 def setup_logger(verbose=False):
+    """Создаёт логгер с выводом в консоль и в файл data/app.log."""
     logger = logging.getLogger("habit_tracker")
     logger.setLevel(logging.DEBUG if verbose else logging.INFO)
 
@@ -16,10 +20,8 @@ def setup_logger(verbose=False):
     console_handler = logging.StreamHandler()
     console_handler.setFormatter(formatter)
 
-    file_handler = logging.FileHandler(
-        Path("data/app.log"),
-        encoding="utf-8"
-    )
+    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    file_handler = logging.FileHandler(LOG_PATH, mode="a", encoding="utf-8")
     file_handler.setFormatter(formatter)
 
     logger.addHandler(console_handler)
